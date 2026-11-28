@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L.HAINAM.DS — Creative Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <script>
+    // Nếu vừa từ trang dự án quay về (#projects) hoặc đã xem Splash trong phiên này -> ẩn Splash ngay từ đầu
+    if (window.location.hash === '#projects' || sessionStorage.getItem('splashSeen') === 'true') {
+        document.documentElement.classList.add('skip-splash');
+    }
+    </script>
+    <style>
+    /* Ẩn tức thì màn hình trắng THE BIG BANG khi quay lại */
+    html.skip-splash #splash-screen {
+        display: none !important;
+    }
+    /* Đứng thẳng tại vị trí #projects, không trượt giật */
+    html.skip-splash {
+        scroll-behavior: auto !important;
+    }
+
+    /* Che nhẹ màn hình tối #0F0F11 trong 0.05s lúc định vị xuống #projects để không bao giờ nháy Hero */
+html.skip-splash body {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+html.skip-splash.ready body {
+    opacity: 1;
+}
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="splash-screen">
+        <div class="bigbang-words" id="bigbang-words">
+            <!-- Cụm chữ THE (Cam Đất) -->
+             <span class="letter coral">T</span>
+             <span class="letter coral">H</span>
+             <span class="letter coral me-3">E</span>
+
+              <!-- Cụm chữ BIG BANG (Xanh Ngọc)  -->
+               <span class="letter teal">B</span>
+               <span class="letter teal">I</span>
+               <span class="letter teal me-3">G</span>
+               <span class="letter teal">B</span>
+               <span class="letter teal">A</span>
+               <span class="letter teal">N</span>
+               <span class="letter teal">G</span>
+        </div>
+        <p class="tap-label mt-2">[ TAP OR CLICK ANYWHERE TO ENTER ]</p>
+    </div>
+
+    <!-- 01. THANH MENU TRÊN CÙNG (NAVBAR) -->
+     <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top nav-hidden">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="#hero">L.HAINAM.DS</a>
+            <div class="d-flex align-items-center gap-4">
+                <a class="nav-link" href="#about">ABOUT</a>
+                <a class="nav-link" href="#projects">PROJECTS</a>
+                <a class="nav-link" href="#contact">CONTACT</a>
+                <a class="btn btn-sm btn-studio-outline" href="#contact">START A PROJECT <span class="arrow-icon">↗</span></a>
+            </div>
+        </div>
+     </nav>
+
+     <!-- 02. PHẦN MỞ ĐẦU (HERO SECTION) -->
+      <header id="hero" class="hero-section">
+        <div class="hero-content">
+            <!-- Nhãn trạng thái sẵn sàng nhận dự án -->
+             <span class="status-badge">
+                <span class="status-dot"></span>AVAILABLE FOR FREELANCE & END-TO-END PROJECTS
+            </span>
+
+            <!-- Tiêu đề lớn tạo điểm chạm -->
+             <h1 class="hero-title">
+                <span class="text-teal">Một điểm chạm duy nhất</span><br>
+                <span class="text-white">Cho toàn bộ trải nghiệm số của bạn</span>
+             </h1>
+
+             <!-- Đoạn mô tả 2 dòng -->
+              <p class="hero-subtitle">
+                Kết hợp tư duy phân tích của UX Research cùng năng lực thực thi đa phương tiện<br>
+                từ Graphic Design, Quay phim quảng cáo đến Thế giới 3D &amp; Game tương tác.
+              </p>
+
+              <!-- Nút bấm trung tâm -->
+                <a href="#projects" class="btn-studio-teal">
+                    EXPLORE SELECTED WORK ↓
+                </a>
+        </div>
+
+               <!-- Dòng chỉ dẫn cuộn trang sát đấy -->
+                <div class="scroll-indicator">
+                    [ ↓ SCROLL TO EXPLORE WORKFLOW ]
+                </div>
+      </header>
+
+    <!-- 03. PHẦN ABOUT & PHILOSOPHY -->
+    <section id="about" class="about-secsion">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- CỘT BÊN TRÁI (Chiếm 5/12 cột trên PC, tự mở rộng 100% trên Điện thoại & Tablet) -->
+                 <div class="col-12 col-lg-5">
+                    <p class="section-label mb-3">// 01. ABOUT &amp; PHILOSOPHY</p>
+                    <h2 class="about-title mb-4">
+                        Tư duy nghiên cứu dẫn đường <br>
+                        Nghệ thuật đa chiều thực thi
+                    </h2>
+                    <p class="about-desc mb-5">
+                        Thay vì phải làm việc rời rạc với nhiều đơn vị từ khâu lên ý tưởng đến sản xuất, tôi mang đến giải pháp khép kín từ nghiên cứu trải nghiệm (UX) đến hoàn thiện hình ảnh 2D, phim quảng cáo và thế giới 3D/Game. Mọi điểm chạm đều giữ vững sự đồng nhất về thẩm mỹ và tối ưu chi phí vận hành cho thương hiệu.
+
+                        <!-- Hai chỉ số cam kết phía dưới -->
+                    </p>
+                    <div class="d-flex flex-wrap gap-5">
+                        <div>
+                            <div class="stat-title text-white">END-TO-END</div>
+                            <div class="stat-sub">Quy trình khép kín</div>
+                        </div>
+                        <div>
+                            <div class="stat-title text-coral">2D + 3D + Ux/Ui</div>
+                            <div class="stat-sub">Đa phương tiện đồng bộ</div>
+                        </div>
+                    </div>
+            </div>
+                <!-- CỘT BÊN PHẢI: LƯỚI 4 THẺ NĂNG LỰC (1 cột trên Mobile, 2x2 trên Tablet & PC) -->
+                <div class="col-12 col-lg-7">
+                    <div class="row g-3">
+                        <!-- Thẻ 01 -->
+                        <div class="col-12 col-md-6">
+                            <div class="about-card h-100">
+                                <h3 class="card-heading">
+                                    <span class="text-teal me-1">01</span> UX RESEARCH &amp; STRATEGY
+                                </h3>
+                                <p class="card-text">
+                                    Phân tích hành vi người dùng, định hình luồng trải nghiệm và kiến trúc thông tin cốt lõi trước khi thiết kế.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 02 -->
+                        <div class="col-12 col-md-6">
+                            <div class="about-card h-100">
+                                <h3 class="card-heading">
+                                    <span class="text-coral me-1">02</span> BRANDING, GRAPHIC &amp; UI
+                                </h3>
+                                <p class="card-text">
+                                    Xây dựng hệ thống nhận diện thương hiệu, ấn phẩm biên tập (InDesign) và giao diện số (UX/UI) sắc nét.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 03 -->
+                        <div class="col-12 col-md-6">
+                            <div class="about-card h-100">
+                                <h3 class="card-heading">
+                                    <span class="text-coral me-1">03</span> PHOTOGRAPHY &amp; COMMERCIAL FILM
+                                </h3>
+                                <p class="card-text">
+                                Chụp ảnh sản phẩm chuyên sâu, quay dựng phim quảng cáo và kể chuyện bằng ngôn ngữ điện ảnh.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 04 -->
+                        <div class="col-12 col-md-6">
+                            <div class="about-card h-100">
+                                <h3 class="card-heading">
+                                    <span class="text-teal me-1">04</span> 3D WORLDS &amp; GAME DESIGN
+                                </h3>
+                                <p class="card-text">
+                                    Thiết kế nhân vật, dựng bối cảnh 3D, sản xuất phim hoạt hình 3D và phát triển cơ chế Game tương tác.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            
+        </div>
+    </section>
+
+    <!-- 04. PHẦN SELECTED ARCHIVES (KHÔNG GIAN TRƯNG BÀY ĐA CHIỀU) -->
+     <section id="projects" class="projects-section">
+        <div class="container">
+            <!-- Đường kẻ phân tách phía trên -->
+            <p class="section-label mb-2">// 02. SELECTED ARCHIVES</p>
+            <h2 class="about-title mb-4">Không gian trưng bày đa chiều</h2>
+            
+            <!-- Thanh công cụ 2 nhóm nút lọc (Trái: Chuyên môn | Phải: 2D / 3D) -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+                <!-- Nhóm 1: Lọc theo lĩnh vực -->
+                <div class="d-flex flex-wrap gap-2" id="category-fillters">
+                    <button class="filter-pill active" data-filter="all">ALL</button>
+                    <button class="filter-pill" data-filter="3d-game">3D Game</button>
+                    <button class="filter-pill" data-filter="3d-film">3D Film</button>
+                    <button class="filter-pill" data-filter="branding">Branding &amp; Logo</button>
+                    <button class="filter-pill" data-filter="graphic">Graphic Design</button>
+                    <button class="filter-pill" data-filter="photo">Photo &amp; Commercial</button>
+                    <button class="filter-pill" data-filter="uiux">UI/UX</button>
+                </div>
+                
+                <!-- Nhóm 2: Lọc theo chiều không gian 2D / 3D -->
+                <div class="d-flex flex-wrap gap-2" id="dimension-filters">
+                    <button class="dim-pill active-all" data-dim="all">ALL WORKS</button>
+                    <button class="dim-pill dim-2d" data-dim="2d">2D UNIVERSE</button>
+                    <button class="dim-pill dim-3d" data-dim="3d">3D DIMENSION</button>
+                </div>
+            </div>
+            
+            <!-- Lưới 6 thẻ dự án (1 cột Mobile | 2 cột Tablet | 3 cột PC) -->
+            <div class="row g-4" id="projects-grid">
+
+                <!-- DỰ ÁN 1: QUỶ LONG ĐOẠN THẾ - 3D GAME -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="3d-game" data-dim="3d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-teal">3D GAME • UE5 • BLENDER</span>
+                            <img src="assets/thumbnails/Thumbnail-QuyLongDoanThe.jpg" alt="Quỷ Long Đoạn Thế - 3D Game">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Quỷ Long Đoạn Thế - 3D Game</h3>
+                            <p class="project-desc">Dựng bối cảnh, thiết kế nhân vật và phát triển cơ chế tương tác trong Unreal Engine 5 &amp; Blender.</p>
+                            <a href="quylongdoanthe-3dgame.html" class="enter-link link-teal stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DỰ ÁN 2: NIHIL - BRAND GUIDELINE -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="branding graphic" data-dim="2d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-coral">BRANDING &amp; IDENTITY</span>
+                            <img src="assets/thumbnails/Thumbnail-NIHIL.jpg" alt="NIHIL - Brand Guideline">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">NIHIL - BRAND GUIDELINE</h3>
+                            <p class="project-desc">Hệ thống nhận diện thương hiệu, quy chuẩn hình ảnh và ấn phẩm truyền thông đồng bộ.</p>
+                            <a href="nihil-brandguideline.html" class="enter-link link-coral stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 3: TWEETY - EDTECH MOBILE APP -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="uiux" data-dim="2d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-teal">UI/UX • MOBILE APP DESIGN</span>
+                            <img src="assets/thumbnails/Thumbnail-Tweety.jpg" alt="Tweety - EdTech Mobile App">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">TWEETY - EDTECH MOBILE APP</h3>
+                            <p class="project-desc">Nghiên cứu trải nghiệm học tập, thiết kế luồng tương tác và giao diện ứng dụng di động.</p>
+                            <a href="tweety-edtechmobileapp.html" class="enter-link link-teal stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DỰ ÁN 4: SƯƠNG - SHORT FILM -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="film" data-dim="2d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-coral">SHORT FILM • CINEMATOGRAPHY</span>
+                            <img src="assets/thumbnails/Thumbnail-Suong.jpg" alt="Sương - Short Film">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">SƯƠNG - SHORT FILM</h3>
+                            <p class="project-desc">Đạo diễn hình ảnh, quay dựng và xử lý màu sắc điện ảnh cho phim ngắn nghệ thuật.</p>
+                            <a href="suong-shorfilm.html" class="enter-link link-coral stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DỰ ÁN 5: CARTOON SFX - SOUND DESIGN -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="sfx" data-dim="3d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-coral">SOUND DESIGN • 3D SCENE</span>
+                            <img src="assets/thumbnails/Thumbnail-cartool.jpg" alt="Cartoon SFX - Sound Design">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">CARTOON SFX - SOUND DESIGN</h3>
+                            <p class="project-desc">Dựng bối cảnh hoạt hình 3D phong cách stylized kết hợp thiết kế hiệu ứng âm thanh sống động.</p>
+                            <a href="cartoonsfx-sounddesign.html" class="enter-link link-coral stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DỰ ÁN 6: QUỶ LONG ĐOẠN THẾ - 3D FILM -->
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="3d-film" data-dim="3d">
+                    <div class="project-card h-100">
+                        <div class="project-thumb">
+                            <span class="project-tag tag-teal">3D ANIME • AFTER EFFECT</span>
+                            <img src="assets/thumbnails/Thumbnail-QuyLongDoanThe-Film-.jpg" alt="Quỷ Long Đoạn Thế - 3D Film">
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">QUỶ LONG ĐOẠN THẾ – 3D FILM</h3>
+                            <p class="project-desc">Sản xuất phim hoạt hình 3D, diễn hoạt nhân vật, ánh sáng và hậu kỳ kỹ xảo VFX.</p>
+                            <a href="quylongdoanthe-film.html" class="enter-link link-teal stretched-link">ENTER EXHIBITION <span class="arrow">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+
+            <!-- Nút xem toàn bộ kho lưu trữ ở đáy -->
+            <div class="text-center mt-5">
+                <button class="btn-view-all" id="btn-view-all">[ + VIEW ALL ARCHIVES (25) ]</button>
+            </div> 
+        </div>
+    </section>
+
+        <!-- 05. PHẦN CONTACT & INQUIRY -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-box-wrapper">
+                <div class="row align-items-center g-5">
+
+                    <!-- CỘT TRÁI: TIÊU ĐỀ & 2 NÚT COPY NHANH -->
+                    <div class="col-12 col-lg-5">
+                        <p class="section-label mb-3">// 03. CONTACT &amp; INQUIRY</p>
+                        <h2 class="about-title mb-3">
+                            Bạn đã có ý tưởng?<br>
+                            Hãy biến nó thành trải nghiệm thực tế.
+                        </h2>
+                        <p class="about-desc mb-4">
+                            Sẵn sàng đồng hành cùng thương hiệu từ khâu nghiên cứu UX đến hoàn thiện sản phẩm 2D, Phim quảng cáo và 3D/Game.
+                        </p>
+
+                        <!-- 2 Nút Copy nhanh Email & Zalo/Phone -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn-quick-copy" id="btn-copy-email" data-copy="l.hainam.ds@gmail.com" data-default="L.HAINAM.DS@GMAIL.COM" data-copied="COPIED EMAIL TO CLIPBOARD">
+                                <i class="bi bi-envelope me-1"></i>
+                                <span class="copy-label">L.HAINAM.DS@GMAIL.COM</span>
+                            </button>
+
+                            <button type="button" class="btn-quick-copy" id="btn-copy-phone" data-copy="0708766793" data-default="ZALO / PHONE" data-copied="COPIED ZALO / PHONE TO CLIPBOARD">
+                                <i class="bi bi-chat-dots me-1"></i>
+                                <span class="copy-label">ZALO / PHONE</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: 3 Ô NHẬP LIỆU + NÚT SEND PROJECT INQUIRY -->
+                    <div class="col-12 col-lg-7">
+                        <!-- Khung ẩn nhận kết quả gửi mail để không chuyển trang và không bị chặn CORS trên 127.0.0.1 -->
+                    <iframe name="hidden-mail-frame" id="hidden-mail-frame" style="display:none;"></iframe>
+
+                    <form id="project-contact-form" action="https://web3forms.com" method="POST" target="hidden-mail-frame" class="d-flex flex-column gap-3">
+                        <input type="hidden" name="access_key" value="d0bf9728-0660-49b2-b548-7177e5e3d637">
+                        <input type="hidden" name="subject" value="New Project Inquiry từ Portfolio L.HAINAM.DS">
+
+                        <input type="text" name="name" class="form-studio-input" placeholder="Tên của bạn / Tên thương hiệu" required>
+                        <input type="text" name="contact" class="form-studio-input" placeholder="Email hoặc Số điện thoại liên hệ" required>
+                        <textarea name="message" class="form-studio-input" rows="3" placeholder="Mô tả ngắn nhu cầu dự án (Trọn gói, 3D, Branding, UX/UI...)" required></textarea>
+
+                        <button type="submit" class="btn-studio-teal btn-send-inquiry w-100 mt-1" id="btn-submit-brief">
+                            SEND PROJECT INQUIRY ↗
+                        </button>
+                    </form>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. FOOTER CUỐI TRANG -->
+    <footer class="studio-footer">
+        <div class="container">
+            <!-- Hàng 1: 4 liên kết mạng xã hội căn giữa -->
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 gap-md-5 pb-4 footer-social-row">
+                <a href="#" class="footer-social-link" target="_blank">BEHANCE ↗</a>
+                <a href="#" class="footer-social-link" target="_blank">ARTSTATION ↗</a>
+                <a href="#" class="footer-social-link" target="_blank">YOUTUBE ↗</a>
+                <a href="#" class="footer-social-link" target="_blank">LINKEDIN ↗</a>
+            </div>
+
+            <!-- Hàng 2: Bản quyền + Ghi chú + Nút ↑ TOP -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-4 footer-bottom-row">
+                <div class="footer-copy">
+                    © 2026 L.HAINAM.DS — Tư duy dẫn đường, Nghệ thuật thực thi.
+                </div>
+
+                <div class="footer-note text-center">
+                    Hỗ trợ hợp tác &amp; tham khảo kinh nghiệm theo từng lĩnh vực dự án.
+                </div>
+
+                <a href="#hero" class="btn-back-top">
+                    ↑ TOP
+                </a>
+            </div>
+        </div>
+    </footer>
+
+<script src="main.js"></script>
+</body>
+</html>

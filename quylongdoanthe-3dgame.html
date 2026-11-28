@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUỶ LONG ĐOẠN THẾ — Project Exhibition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="exhibition-body">
+
+    <!-- Thanh điều hướng trên cùng: Nút BACK & Mã số dự án -->
+    <header class="exhibition-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html#projects" class="btn-back">
+                <svg class="back-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>BACK</span>
+            </a>
+            <span class="project-code">PROJECT: 01 / 01</span>
+        </div>
+    </header>
+
+    <!-- Không gian triển lãm 2 cội -->
+    <main class="exhibition-main">  
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- CỘT TRÁI: THÔNG TIN & 2 NÚT CHUYỂN CHẾ ĐỘ XEM -->
+                <div class="col-12 col-lg-5">
+                    <h1 class="exhibition-title mb-2">QUỶ LONG ĐOẠN THẾ</h1>
+                    <P class="exhibition-subtitle mb-4">[GAME ART &amp; CINEMATIC DESIGN]</P>
+                    <p class="exhibition-desc mb-5">
+                        Đồ án kiến tạo thế giới Dark Fantasy thông qua ngôn ngữ 3D Cinematic. Dự án bao gồm toàn bộ quy trình: từ phát triển ý tưởng, thiết kế tạo hình nhân vật, dựng bối cảnh thực tế ảo trong Unreal Engine 5 &amp; Blender cho đến hoàn thiện bộ tài liệu thiết kế game (Game Design Document) và phim giới thiệu.
+                    </p>
+                    
+                    <!-- 2 Nút chuyển đổi qua lại giữa Artbook & Trailer -->
+                    <div class="d-flex flex-column gap-3">
+                        <button class="ex-tab-btn active" id="tab-artbook">
+                            [ 01. ARTBOOK &amp; GDD (96P) ]
+                        </button>
+                        <button class="ex-tab-btn" id="tab-trailer">
+                            [ 02. GAMEPLAY TRAILER ]
+                        </button>
+                    </div> 
+                </div>
+             
+
+                <!-- CỘT PHẢI: KHUNG TRÌNH CHIẾU TƯƠNG TÁC -->
+                <div class="col-12 col-lg-7">
+
+                    <!-- KHUNG 1: TRÌNH LẬT TRANG ARTBOOK & GDD -->
+                    <div id="view-artbook" class="exhibition-stage">
+                        <div class="stage-screen" id="artbook-screen">
+                            <!-- Ảnh trang hiện tại của Artbook -->
+                            <img id="artbook-img" src="assets/projects/quy-long/stills/doc (1).webp" alt="Artbook Page">
+                        </div>
+
+                        <!-- Thanh điều khiển lật trang dưới đáy khung -->
+                        <div class="stage-controls d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="stage-counter" id="page-counter">PAGE: 01 / 96</span>
+                            <div class="d-flex align-items-center gap-3">
+                                <button class="ctrl-btn" id="btn-prev">[ &lt; PREV ]</button>
+                                <button class="ctrl-btn" id="btn-next">[ NEXT &gt; ]</button>
+                            </div>
+                            <button class="ctrl-btn" id="btn-fullscreen-book">[ ⛶ FULLSCREEN ]</button>
+                        </div>
+                    </div>
+
+                    <!-- KHUNG 2: TRÌNH PHÁT VIDEO GAMEPLAY TRAILER (mặc định ẩn) -->
+                    <div id="view-trailer" class="exhibition-stage d-none">
+                        <div class="stage-screen">
+                            <video id="trailer-video" controls poster="assets/thumbnails/Thumbnail-QuyLongDoanThe.jpg">
+                                <source src="assets/projects/quy-long/gameplay-trailer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="stage-controls d-flex justify-content-between align-items-center">
+                            <span class="stage-counter">GAMEPLAY TRAILER • 1080P</span>
+                            <button class="ctrl-btn" id="btn-fullscreen-video">[ ⛶ FULLSCREEN ]</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main> 
+
+<script src="exhibition.js"></script>  
+</body>
+</html>

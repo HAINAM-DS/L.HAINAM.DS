@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARTOON SFX — Project Exhibition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="exhibition-body">
+
+    <header class="exhibition-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html#projects" class="btn-back">
+                <svg class="back-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>BACK</span>
+            </a>
+            <span class="project-code">PROJECT: 01 / 01</span>
+        </div>
+    </header>
+
+    <main class="exhibition-main">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-12 col-lg-5">
+                    <h1 class="exhibition-title mb-2">CARTOON SFX</h1>
+                    <p class="exhibition-subtitle mb-4">[ FOLEY, SOUND DESIGN &amp; AUDIO MIXING ]</p>
+
+                    <p class="exhibition-desc mb-5">
+                        Dự án thiết kế âm thanh toàn diện cho phân cảnh hoạt hình Cartoon (Blender 3D &amp; After Effects). Toàn bộ âm thanh trong video đều được thực hiện thủ công từ khâu thu âm tiếng động thực tế (Foley), tạo hiệu ứng âm thanh đặc trưng (SFX), phối nhạc nền cho đến cân chỉnh âm lượng cuối cùng (Final Mix). Người xem có thể trải nghiệm từng lớp âm thanh riêng biệt trên bảng điều khiển tương tác.
+                    </p>
+
+                    <div class="d-flex flex-column gap-3">
+                        <button class="ex-tab-btn active" id="btn-mode-showreel">
+                            [ 01. CARTOON SHOWREEL ]
+                        </button>
+                        <button class="ex-tab-btn" id="btn-mode-before">
+                            [ 02. BEFORE/AFTER &amp; SOUNDBOARD ]
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <div class="exhibition-stage mb-3" id="sfx-stage">
+                        <div class="stage-screen">
+                            <video id="sfx-video" controls poster="assets/thumbnails/Thumbnail-cartool.jpg" src="assets\projects\cartoon-sfx\sfx-showreel.mp4"></video>
+                        </div>
+
+                        <div class="stage-controls d-flex justify-content-between align-items-center">
+                            <span class="stage-counter" id="sfx-video-label">CARTOON SHOWREEL • FINAL MIX</span>
+                            <button class="ctrl-btn" id="btn-fullscreen-sfx">[ ⛶ FULLSCREEN ]</button>
+                        </div>
+                    </div>
+
+                    <div class="soundboard-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="soundboard-label">[ INTERACTIVE SFX SOUNDBOARD — CLICK TO PLAY ]</span>
+                            <span class="soundboard-hint" id="sfx-status">READY</span>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (4).mp3">
+                                    <span class="sfx-name">WALK</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:01s</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (6).mp3">
+                                    <span class="sfx-name">POP</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:01s</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (1).mp3">
+                                    <span class="sfx-name">CAR</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:03s</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (3).mp3">
+                                    <span class="sfx-name">ANIMAL</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:02s</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (5).mp3">
+                                    <span class="sfx-name">WHOOSH</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:02s</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <button class="sfx-pad" data-audio="assets\projects\cartoon-sfx\before-after\sfx (2).mp3">
+                                    <span class="sfx-name">DRUM</span>
+                                    <span class="sfx-line"></span>
+                                    <span class="sfx-time">0:03s</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
