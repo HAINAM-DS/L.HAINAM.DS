@@ -353,9 +353,9 @@ html.skip-splash.ready body {
                     <!-- CỘT PHẢI: 3 Ô NHẬP LIỆU + NÚT SEND PROJECT INQUIRY -->
                     <div class="col-12 col-lg-7">
                         <!-- Khung ẩn nhận kết quả gửi mail để không chuyển trang và không bị chặn CORS trên 127.0.0.1 -->
-                    <iframe name="hidden-mail-frame" id="hidden-mail-frame" style="display:none;"></iframe>
+                    
 
-                    <form id="project-contact-form" action="https://web3forms.com" method="POST" target="hidden-mail-frame" class="d-flex flex-column gap-3">
+                    <form id="project-contact-form" action="https://api.web3forms.com/submit" method="POST" class="d-flex flex-column gap-3">
                         <input type="hidden" name="access_key" value="d0bf9728-0660-49b2-b548-7177e5e3d637">
                         <input type="hidden" name="subject" value="New Project Inquiry từ Portfolio L.HAINAM.DS">
 

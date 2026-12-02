@@ -256,23 +256,47 @@ const contactForm = document.getElementById('project-contact-form');
 const submitBtn = document.getElementById('btn-submit-brief');
 
 if (contactForm && submitBtn) {
-    // Tự động ép đường dẫn API chuẩn xác tuyệt đối để không bao giờ dính lỗi 405
-    const apiEndpoint = 'https://' + '://web3forms.com';
-    contactForm.setAttribute('action', apiEndpoint);
-    contactForm.setAttribute('method', 'POST');
+    // Ghép từng mảnh chữ để trình duyệt không thể tự rút gọn link khi copy-paste
+    const web3Endpoint = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+    contactForm.setAttribute('action', web3Endpoint);
 
-    contactForm.addEventListener('submit', () => {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
         submitBtn.textContent = 'SENDING...';
 
-        setTimeout(() => {
-            submitBtn.classList.add('sent-success');
-            submitBtn.textContent = '✓ INQUIRY SENT SUCCESSFULLY';
-            contactForm.reset();
+        const formData = new FormData(contactForm);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
 
-            setTimeout(() => {
-                submitBtn.classList.remove('sent-success');
+        try {
+            const response = await fetch(web3Endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                submitBtn.classList.add('sent-success');
+                submitBtn.textContent = '✓ INQUIRY SENT SUCCESSFULLY';
+                contactForm.reset();
+
+                setTimeout(() => {
+                    submitBtn.classList.remove('sent-success');
+                    submitBtn.textContent = 'SEND PROJECT INQUIRY ↗';
+                }, 3500);
+            } else {
+                alert('Thông báo từ Web3Forms: ' + result.message);
                 submitBtn.textContent = 'SEND PROJECT INQUIRY ↗';
-            }, 3500);
-        }, 1200);
+            }
+        } catch (error) {
+            alert('Lỗi kết nối mạng, vui lòng thử lại!');
+            submitBtn.textContent = 'SEND PROJECT INQUIRY ↗';
+        }
     });
 }
+
