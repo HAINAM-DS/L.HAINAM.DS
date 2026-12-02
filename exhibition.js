@@ -75,33 +75,40 @@ if (tabArtbook && tabTrailer && viewTrailer) {
     });
 }
 
-// 3. Phóng to & Thoát toàn màn hình cho Artbook
-const btnFullscreenBook = document.getElementById("btn-fullscreen-book");
-if (btnFullscreenBook && viewArtbook) {
-    btnFullscreenBook.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-            viewArtbook.requestFullscreen();
-        } else {
-            document.exitFullscreen();
+// =========================================================
+// XỬ LÝ TOÀN BỘ NÚT [ FULLSCREEN ] GIỮ NGUYÊN THANH ĐIỀU KHIỂN
+// =========================================================
+document.querySelectorAll('.ctrl-btn').forEach(btn => {
+    if (btn.textContent.includes('FULLSCREEN') || btn.id.includes('fullscreen')) {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parentStage = btn.closest('.exhibition-stage');
+            if (!parentStage) return;
+
+            if (!document.fullscreenElement) {
+                if (parentStage.requestFullscreen) {
+                    parentStage.requestFullscreen();
+                } else if (parentStage.webkitRequestFullscreen) {
+                    parentStage.webkitRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+    }
+});
+
+// Tự động cập nhật chữ trên nút bấm khi vào/thoát chế độ toàn màn hình
+document.addEventListener('fullscreenchange', () => {
+    const isFull = !!document.fullscreenElement;
+    document.querySelectorAll('.ctrl-btn').forEach(btn => {
+        if (btn.textContent.includes('FULLSCREEN') || btn.id.includes('fullscreen')) {
+            btn.textContent = isFull ? '[ ✕ EXIT FULLSCREEN ]' : '[ ⛶ FULLSCREEN ]';
         }
     });
-
-    document.addEventListener("fullscreenchange", () => {
-        if (document.fullscreenElement === viewArtbook) {
-            btnFullscreenBook.textContent = "[ ✕ EXIT FULLSCREEN ]";
-        } else {
-            btnFullscreenBook.textContent = "[ ⛶ FULLSCREEN ]";
-        }
-    });
-}
-
-// Phóng to cho Video (nếu trang có video)
-const btnFullscreenVideo = document.getElementById("btn-fullscreen-video");
-if (btnFullscreenVideo && trailerVideo) {
-    btnFullscreenVideo.addEventListener("click", () => {
-        if (trailerVideo.requestFullscreen) trailerVideo.requestFullscreen();
-    });
-}
+});
 
 // Khởi chạy trang đầu tiên
 updatePage();

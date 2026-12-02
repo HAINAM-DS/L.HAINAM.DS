@@ -676,6 +676,11 @@ html.skip-splash #splash-screen {
     line-height: 1.75;
 }
 
+.project-detail-title, .exhibition-title {
+    font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+    line-height: 1.2;
+}
+
 /* 2 nút chuyển chế độ xem bên cột trái */
 .ex-tab-btn {
     width: 100%;
@@ -1094,4 +1099,32 @@ body.lock-scroll {
     .contact-box-wrapper {
         padding: 28px 20px;
     }
+}
+
+/* =========================================================
+   HIỂN THỊ CHUẨN KHI BUNG TOÀN MÀN HÌNH (.exhibition-stage)
+   ========================================================= */
+.exhibition-stage:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    background-color: #0F0F11;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+}
+
+.exhibition-stage:fullscreen .stage-screen {
+    width: 100%;
+    height: calc(100vh - 54px);
+    aspect-ratio: unset;
+    border-radius: 0;
+    border: none;
+}
+
+.exhibition-stage:fullscreen .stage-controls {
+    height: 54px;
+    padding: 0 24px;
+    background-color: #141417;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
