@@ -1128,3 +1128,26 @@ body.lock-scroll {
     background-color: #141417;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* =========================================================
+   SỬA LỖI NÚT BACK TRÊN ĐIỆN THOẠI Ở CÁC TRANG PHÒNG TRIỂN LÃM
+   ========================================================= */
+nav,
+.exhibition-nav,
+.project-nav {
+    position: relative;
+    z-index: 999 !important;
+}
+
+nav a,
+.exhibition-nav a,
+.ctrl-btn {
+    position: relative;
+    z-index: 1000 !important;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 245, 212, 0.2);
+}
