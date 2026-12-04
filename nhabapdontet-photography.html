@@ -120,6 +120,36 @@
         #photo-screen.pseudo-fullscreen .fs-floating-controls {
             display: flex !important;
         }
+        
+                @media (max-width: 576px) {
+            .fs-floating-controls {
+                width: max-content;
+                max-width: 94vw;
+                padding: 8px 14px;
+                gap: 10px;
+            }
+            .fs-floating-controls .ctrl-btn,
+            .fs-floating-controls .stage-counter {
+                white-space: nowrap !important;
+                font-size: 0.7rem !important;
+                padding: 4px 6px !important;
+            }
+        }
+
+                .exhibition-nav .btn-back {
+            padding-left: 0 !important;
+            white-space: nowrap !important;
+        }
+        .header-archive-tag {
+            white-space: nowrap !important;
+            text-align: right;
+        }
+        @media (max-width: 576px) {
+            .header-archive-tag {
+                font-size: 0.68rem !important;
+                letter-spacing: 0.05em !important;
+            }
+        }
 
     </style>
 </head>
@@ -133,7 +163,8 @@
             </svg>
             <span>BACK</span>
         </a>
-        <span class="stage-counter">ARCHIVE 06 // FAMILY PHOTOGRAPHY</span>
+            <span class="stage-counter header-archive-tag">ARCHIVE 06 // PHOTOGRAPHY</span>
+
     </nav>
 
     <main class="container-fluid px-4 px-md-5 pb-5">
