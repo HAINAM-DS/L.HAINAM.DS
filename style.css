@@ -143,15 +143,20 @@ html.skip-splash #splash-screen {
 
 /* Nút viên thuốc viền cam đất: START A PROJECT ↗ */
 .btn-studio-outline {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background-color: transparent;
     color: #FFFFFF !important;
     border: 1.5px solid #E06A4E;
-    padding: 8px 20px;
+    height: 36px;
+    padding: 0 20px;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    border-radius: 50px; /* Bo tròn viên thuốc */ 
+    line-height: 1;
+    border-radius: 50px; /* Bo tròn viên thuốc */
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -166,9 +171,10 @@ html.skip-splash #splash-screen {
 
 /* Đặt mũi tên làm khối độc lập để có thể dịch chuyển tọa độ */
 .btn-studio-outline .arrow-icon {
-    display: inline-block;
-    margin-left: 4px;
-    transition: transform 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    transform: translateY(-0.5px);
 }
 
 /* Khi hover vào cả nút: mũi tên leo chéo sang phải 3px và bay lên trên 3px */
@@ -1130,40 +1136,21 @@ body.lock-scroll {
 }
 
 /* =========================================================
-   FIX RIÊNG CHO NÚT ← BACK Ở PHÒNG TRIỂN LÃM (KHÔNG ẢNH HƯỞNG TRANG CHỦ)
+   FIX CHUẨN XÁC NÚT .btn-back TRÊN ĐIỆN THOẠI & MESSENGER
    ========================================================= */
-@media (max-width: 768px) {
-    .exhibition-nav {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 99999 !important;
-        padding-top: 16px !important;
-        padding-bottom: 12px !important;
-        background-color: #0F0F11 !important;
-    }
-
-    .exhibition-nav .btn-back-archive,
-    .exhibition-nav a {
-        display: inline-flex !important;
-        align-items: center !important;
-        min-height: 44px !important;
-        padding: 8px 14px !important;
-        position: relative !important;
-        z-index: 100000 !important;
-        touch-action: manipulation !important;
-    }
-}
-
-/* =========================================================
-   CĂN GIỮA TÂM CHỮ TUYỆT ĐỐI CHO NÚT START A PROJECT ↗
-   ========================================================= */
-.btn-start-project,
-nav a[href="#contact"] {
+.btn-back {
     display: inline-flex !important;
     align-items: center !important;
-    justify-content: center !important;
-    line-height: 1 !important;
-    padding-top: 13px !important;
-    padding-bottom: 14px !important;
+    gap: 8px !important;
+    position: relative !important;
+    z-index: 99999 !important;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
 }
 
+.btn-back svg,
+.btn-back span {
+    pointer-events: none !important;
+}
