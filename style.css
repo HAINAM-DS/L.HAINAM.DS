@@ -1154,3 +1154,24 @@ body.lock-scroll {
 .btn-back span {
     pointer-events: none !important;
 }
+
+/* =========================================================
+   HIỂN THỊ GỌN SẠCH THANH MENU & NÚT START A PROJECT ↗ TRÊN ĐIỆN THOẠI
+   ========================================================= */
+@media (max-width: 576px) {
+    nav a[href="#about"],
+    nav a[href="#projects"],
+    nav a[href="#contact"]:not(.btn-studio-outline) {
+        display: none !important;
+    }
+
+    .btn-studio-outline {
+        white-space: nowrap !important;
+        height: 34px !important;
+        padding: 0 16px !important;
+        font-size: 0.68rem !important;
+        letter-spacing: 0.04em !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+    }
+}
