@@ -420,5 +420,36 @@ html.skip-splash.ready body {
     </footer>
 
 <script src="main.js"></script>
+<script>
+    let isArchiveExpanded = false;
+
+    document.addEventListener('click', function (e) {
+        // Tự động bắt đúng nút có chữ ARCHIVES bất kể ID là gì
+        const btn = e.target.closest('button, a');
+        if (!btn || !btn.textContent.toUpperCase().includes('ARCHIVES')) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        isArchiveExpanded = !isArchiveExpanded;
+        const hiddenItems = document.querySelectorAll('.archive-hidden-item');
+
+        hiddenItems.forEach(function (item) {
+            if (isArchiveExpanded) {
+                item.classList.remove('d-none');
+                item.style.setProperty('display', 'block', 'important');
+                item.style.setProperty('opacity', '1', 'important');
+                item.style.setProperty('visibility', 'visible', 'important');
+            } else {
+                item.classList.add('d-none');
+                item.style.removeProperty('display');
+            }
+        });
+
+        btn.textContent = isArchiveExpanded
+            ? '[ − HIDE ARCHIVES (1) ]'
+            : '[ + VIEW ALL ARCHIVES (1) ]';
+    }, true);
+</script>
 </body>
 </html>

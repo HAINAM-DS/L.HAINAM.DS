@@ -199,25 +199,22 @@
         </div>
     </main>
 
-    <script>
-        const TOTAL_PHOTOS = 8;
+        <script>
+            const TOTAL_PHOTOS = 8;
 
-        const mainImg = document.getElementById('main-photo-display');
-        const counterEl = document.getElementById('photo-counter');
-        const sheetGrid = document.getElementById('contact-sheet-grid');
-        const btnPrev = document.getElementById('btn-photo-prev');
-        const btnNext = document.getElementById('btn-photo-next');
+            const mainImg = document.getElementById('main-photo-display');
+            const counterEl = document.getElementById('photo-counter');
+            const sheetGrid = document.getElementById('contact-sheet-grid');
+            const btnPrev = document.getElementById('btn-photo-prev');
+            const btnNext = document.getElementById('btn-photo-next');
 
-        let currentIndex = 1;
+            let currentIndex = 1;
 
-        function padZero(num) {
-            return num < 10 ? '0' + num : num;
-        }
+            function padZero(num) {
+                return num < 10 ? '0' + num : num;
+            }
 
-        function updatePhoto(index) {
-                        const fsCounterEl = document.getElementById('fs-photo-counter');
-            if (fsCounterEl) fsCounterEl.textContent = `${padZero(currentIndex)} / ${padZero(TOTAL_PHOTOS)}`;
-
+               function updatePhoto(index) {
             if (index < 1) index = TOTAL_PHOTOS;
             if (index > TOTAL_PHOTOS) index = 1;
             currentIndex = index;
@@ -225,111 +222,85 @@
             mainImg.src = `assets/projects/nhabapdontet/tet (${currentIndex}).webp`;
             counterEl.textContent = `PHOTO: ${padZero(currentIndex)} / ${padZero(TOTAL_PHOTOS)}`;
 
+            const fsCounterEl = document.getElementById('fs-photo-counter');
+            if (fsCounterEl) fsCounterEl.textContent = `${padZero(currentIndex)} / ${padZero(TOTAL_PHOTOS)}`;
+
             document.querySelectorAll('.sheet-thumb').forEach((thumb, idx) => {
                 thumb.classList.toggle('active', idx + 1 === currentIndex);
             });
-        }
-
-        for (let i = 1; i <= TOTAL_PHOTOS; i++) {
-            const thumbDiv = document.createElement('div');
-            thumbDiv.className = 'sheet-thumb' + (i === 1 ? ' active' : '');
-            thumbDiv.innerHTML = `<img src="assets/projects/nhabapdontet/tet (${i}).webp" alt="Ảnh ${i}" loading="lazy">`;
-            thumbDiv.addEventListener('click', () => updatePhoto(i));
-            sheetGrid.appendChild(thumbDiv);
-        }
-
-        btnPrev.addEventListener('click', () => updatePhoto(currentIndex - 1));
-        btnNext.addEventListener('click', () => updatePhoto(currentIndex + 1));
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') updatePhoto(currentIndex - 1);
-            if (e.key === 'ArrowRight') updatePhoto(currentIndex + 1);
-        });
-
-                // =========================================================
-        // KÍCH HOẠT NÚT [ ⛶ FULLSCREEN ] CHO PHÒNG TRIỂN LÃM ẢNH
-        // =========================================================
-        const btnFullscreenPhoto = document.getElementById('btn-fullscreen-photo');
-        const photoScreen = document.getElementById('photo-screen');
-
-        if (btnFullscreenPhoto && photoScreen) {
-            btnFullscreenPhoto.addEventListener('click', () => {
-                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-                    if (photoScreen.requestFullscreen) {
-                        photoScreen.requestFullscreen();
-                    } else if (photoScreen.webkitRequestFullscreen) {
-                        photoScreen.webkitRequestFullscreen();
-                    } else {
-                        // Dự phòng cho trình duyệt iOS/Messenger chặn Fullscreen API
-                        photoScreen.classList.toggle('pseudo-fullscreen');
-                    }
-                } else {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    }
-                }
-            });
-
-            // Đổi chữ nút khi vào / thoát chế độ toàn màn hình
-            document.addEventListener('fullscreenchange', () => {
-                btnFullscreenPhoto.textContent = document.fullscreenElement
-                    ? '[ ✕ EXIT FULLSCREEN ]'
-                    : '[ ⛶ FULLSCREEN ]';
-            });
-        }
-
-                document.getElementById('btn-fs-prev')?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            updatePhoto(currentIndex - 1);
-        });
-        document.getElementById('btn-fs-next')?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            updatePhoto(currentIndex + 1);
-        });
-        document.getElementById('btn-fs-exit')?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (document.fullscreenElement) {
-                document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            } else {
-                photoScreen.classList.remove('pseudo-fullscreen');
             }
-        });
 
-    </script>
-    <script src="exhibition.js?v=3"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const btnViewAll = document.getElementById('btn-view-all');
-        const hiddenArchiveItems = document.querySelectorAll('.archive-hidden-item');
+            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
+                const thumbDiv = document.createElement('div');
+                thumbDiv.className = 'sheet-thumb' + (i === 1 ? ' active' : '');
+                thumbDiv.innerHTML = `<img src="assets/projects/nhabapdontet/tet (${i}).webp" alt="Ảnh ${i}" loading="lazy">`;
+                thumbDiv.addEventListener('click', () => updatePhoto(i));
+                sheetGrid.appendChild(thumbDiv);
+            }
 
-        if (btnViewAll && hiddenArchiveItems.length > 0) {
-            let isExpanded = false;
+            btnPrev.addEventListener('click', () => updatePhoto(currentIndex - 1));
+            btnNext.addEventListener('click', () => updatePhoto(currentIndex + 1));
 
-            btnViewAll.addEventListener('click', (e) => {
-                e.preventDefault();
-                isExpanded = !isExpanded;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') updatePhoto(currentIndex - 1);
+                if (e.key === 'ArrowRight') updatePhoto(currentIndex + 1);
+            });
 
-                hiddenArchiveItems.forEach(item => {
-                    if (isExpanded) {
-                        item.classList.remove('d-none');
-                        item.style.setProperty('display', 'block', 'important');
+                    // =========================================================
+            // KÍCH HOẠT NÚT [ ⛶ FULLSCREEN ] CHO PHÒNG TRIỂN LÃM ẢNH
+            // =========================================================
+            const btnFullscreenPhoto = document.getElementById('btn-fullscreen-photo');
+            const photoScreen = document.getElementById('photo-screen');
+
+            if (btnFullscreenPhoto && photoScreen) {
+                btnFullscreenPhoto.addEventListener('click', () => {
+                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                        if (photoScreen.requestFullscreen) {
+                            photoScreen.requestFullscreen();
+                        } else if (photoScreen.webkitRequestFullscreen) {
+                            photoScreen.webkitRequestFullscreen();
+                        } else {
+                            // Dự phòng cho trình duyệt iOS/Messenger chặn Fullscreen API
+                            photoScreen.classList.toggle('pseudo-fullscreen');
+                        }
                     } else {
-                        item.classList.add('d-none');
-                        item.style.removeProperty('display');
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        }
                     }
                 });
 
-                btnViewAll.textContent = isExpanded
-                    ? '[ − HIDE ARCHIVES (1) ]'
-                    : '[ + VIEW ALL ARCHIVES (1) ]';
-            });
-        }
-    });
-</script>
+                // Đổi chữ nút khi vào / thoát chế độ toàn màn hình
+                document.addEventListener('fullscreenchange', () => {
+                    btnFullscreenPhoto.textContent = document.fullscreenElement
+                        ? '[ ✕ EXIT FULLSCREEN ]'
+                        : '[ ⛶ FULLSCREEN ]';
+                });
+            }
 
-</body>
-</html>
+                    document.getElementById('btn-fs-prev')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updatePhoto(currentIndex - 1);
+            });
+            document.getElementById('btn-fs-next')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updatePhoto(currentIndex + 1);
+            });
+            document.getElementById('btn-fs-exit')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else {
+                    photoScreen.classList.remove('pseudo-fullscreen');
+                }
+            });
+
+        </script>
+        <script src="exhibition.js?v=3"></script>
+
+    </body>
+    </html>
