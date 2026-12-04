@@ -1154,4 +1154,16 @@ body.lock-scroll {
     }
 }
 
+/* =========================================================
+   CĂN GIỮA TÂM CHỮ TUYỆT ĐỐI CHO NÚT START A PROJECT ↗
+   ========================================================= */
+.btn-start-project,
+nav a[href="#contact"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding-top: 13px !important;
+    padding-bottom: 14px !important;
+}
 
