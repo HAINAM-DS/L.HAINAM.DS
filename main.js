@@ -315,3 +315,22 @@ document.addEventListener('click', (e) => {
     }
 }, true);
 
+// =========================================================
+// MỞ / THU GỌN THẺ DỰ ÁN TRONG [ + VIEW ALL ARCHIVES (1) ]
+// =========================================================
+const btnViewAll = document.getElementById('btn-view-all');
+const hiddenArchiveItems = document.querySelectorAll('.archive-hidden-item');
+
+if (btnViewAll && hiddenArchiveItems.length > 0) {
+    let isExpanded = false;
+    btnViewAll.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        hiddenArchiveItems.forEach(item => {
+            item.classList.toggle('d-none', !isExpanded);
+        });
+        btnViewAll.textContent = isExpanded
+            ? '[ − HIDE ARCHIVES (1) ]'
+            : '[ + VIEW ALL ARCHIVES (1) ]';
+    });
+}
+
