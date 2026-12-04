@@ -167,6 +167,36 @@
                 gap: 4px !important;
             }
 
+                    .photo-bar-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: #18181B;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        @media (max-width: 576px) {
+            .stage-screen {
+                height: 280px !important;
+                padding: 12px !important;
+            }
+            .photo-bar-grid {
+                padding: 8px 10px !important;
+                gap: 4px !important;
+            }
+            .photo-bar-grid .stage-counter,
+            .photo-bar-grid .ctrl-btn {
+                white-space: nowrap !important;
+                font-size: 0.62rem !important;
+                padding: 4px 3px !important;
+                letter-spacing: 0.01em !important;
+            }
+        }
+
 
     </style>
 </head>
@@ -229,16 +259,19 @@
                         </div>
                     </div>
 
-                    <div class="stage-controls d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span class="stage-counter" id="photo-counter">PHOTO: 01 / 08</span>
+                    <div class="photo-bar-grid">
+                    <span class="stage-counter text-start" id="photo-counter">PHOTO: 01 / 08</span>
 
-                        <div class="d-flex align-items-center gap-3">
-                            <button class="ctrl-btn" id="btn-photo-prev">[ &lt; PREV ]</button>
-                            <button class="ctrl-btn" id="btn-photo-next">[ NEXT &gt; ]</button>
+                        <div class="d-flex align-items-center justify-content-center gap-1 gap-sm-3">
+                            <button type="button" class="ctrl-btn" id="btn-photo-prev">[ &lt; PREV ]</button>
+                            <button type="button" class="ctrl-btn" id="btn-photo-next">[ NEXT &gt; ]</button>
                         </div>
 
-                        <button class="ctrl-btn" id="btn-fullscreen-photo">[ ⛶ FULLSCREEN ]</button>
+                        <div class="text-end">
+                            <button type="button" class="ctrl-btn" id="btn-fullscreen-photo">[ ⛶ FULLSCREEN ]</button>
+                        </div>
                     </div>
+
                 </div>
 
                 <div class="photo-contact-sheet" id="contact-sheet-grid"></div>
