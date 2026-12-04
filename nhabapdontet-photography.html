@@ -301,5 +301,35 @@
 
     </script>
     <script src="exhibition.js?v=3"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btnViewAll = document.getElementById('btn-view-all');
+        const hiddenArchiveItems = document.querySelectorAll('.archive-hidden-item');
+
+        if (btnViewAll && hiddenArchiveItems.length > 0) {
+            let isExpanded = false;
+
+            btnViewAll.addEventListener('click', (e) => {
+                e.preventDefault();
+                isExpanded = !isExpanded;
+
+                hiddenArchiveItems.forEach(item => {
+                    if (isExpanded) {
+                        item.classList.remove('d-none');
+                        item.style.setProperty('display', 'block', 'important');
+                    } else {
+                        item.classList.add('d-none');
+                        item.style.removeProperty('display');
+                    }
+                });
+
+                btnViewAll.textContent = isExpanded
+                    ? '[ − HIDE ARCHIVES (1) ]'
+                    : '[ + VIEW ALL ARCHIVES (1) ]';
+            });
+        }
+    });
+</script>
+
 </body>
 </html>
