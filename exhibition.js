@@ -111,22 +111,20 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 // =========================================================
-// ĐẢM BẢO NÚT [ ← BACK ] LUÔN HOẠT ĐỘNG TRÊN ĐIỆN THOẠI & MESSENGER
+// ÉP NÚT [ ← BACK ] CHẠY 100% TRÊN MESSENGER & ZALO
 // =========================================================
-document.querySelectorAll('a, button').forEach(el => {
-    const text = el.textContent.trim().toUpperCase();
+document.addEventListener('click', (e) => {
+    const target = e.target.closest('a, button');
+    if (!target) return;
+
+    const text = target.textContent.trim().toUpperCase();
     if (text.includes('BACK') && !text.includes('BACKGROUND')) {
-        // Xóa bỏ sự kiện history.back() cũ nếu có
-        el.removeAttribute('onclick');
-        if (el.tagName === 'A') {
-            el.setAttribute('href', 'index.html#projects');
-        }
-        el.addEventListener('click', (e) => {
-            e.preventDefault();
-            window.location.href = 'index.html#projects';
-        });
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.assign('index.html#projects');
     }
-});
+}, true);
+
 
 // Khởi chạy trang đầu tiên
 updatePage();

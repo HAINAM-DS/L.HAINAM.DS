@@ -300,3 +300,18 @@ if (contactForm && submitBtn) {
     });
 }
 
+// =========================================================
+// ÉP NÚT [ ← BACK ] CHẠY 100% TRÊN MESSENGER & ZALO
+// =========================================================
+document.addEventListener('click', (e) => {
+    const target = e.target.closest('a, button');
+    if (!target) return;
+
+    const text = target.textContent.trim().toUpperCase();
+    if (text.includes('BACK') && !text.includes('BACKGROUND')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.assign('index.html#projects');
+    }
+}, true);
+
