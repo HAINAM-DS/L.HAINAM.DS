@@ -110,5 +110,23 @@ document.addEventListener('fullscreenchange', () => {
     });
 });
 
+// =========================================================
+// ĐẢM BẢO NÚT [ ← BACK ] LUÔN HOẠT ĐỘNG TRÊN ĐIỆN THOẠI & MESSENGER
+// =========================================================
+document.querySelectorAll('a, button').forEach(el => {
+    const text = el.textContent.trim().toUpperCase();
+    if (text.includes('BACK') && !text.includes('BACKGROUND')) {
+        // Xóa bỏ sự kiện history.back() cũ nếu có
+        el.removeAttribute('onclick');
+        if (el.tagName === 'A') {
+            el.setAttribute('href', 'index.html#projects');
+        }
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'index.html#projects';
+        });
+    }
+});
+
 // Khởi chạy trang đầu tiên
 updatePage();
