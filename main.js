@@ -99,54 +99,82 @@ window.addEventListener('scroll', () => {
 });
 
 // =========================================================
-// 3. BỘ LỌC DỰ ÁN ĐA CHIỀU (SELECTED ARCHIVES)
+// 3. BỘ LỌC DỰ ÁN ĐA CHIỀU & ARCHIVES (SELECTED ARCHIVES)
 // =========================================================
 const catButtons = document.querySelectorAll('.filter-pill');
 const dimButtons = document.querySelectorAll('.dim-pill');
 const projectItems = document.querySelectorAll('.project-item');
+const btnViewAll = document.getElementById('btn-view-all');
+const hiddenArchiveItems = document.querySelectorAll('.archive-hidden-item');
 
-// Lọc theo chuyên môn (All, 3D Game, 3D Film, Branding...)
+let currentCat = 'all';
+let currentDim = 'all';
+let isExpanded = false;
+
+function renderPortfolioGrid() {
+    const isFiltering = (currentCat !== 'all' || currentDim !== 'all');
+
+    projectItems.forEach(item => {
+        const rawCat = (item.getAttribute('data-category') || item.getAttribute('data-cat') || '').toLowerCase();
+        const catList = rawCat.split(/\s+/);
+        const itemDim = (item.getAttribute('data-dim') || '').toLowerCase().trim();
+        const isArchive = item.classList.contains('archive-hidden-item');
+
+        const matchCat = (currentCat === 'all') || catList.includes(currentCat) || rawCat.includes(currentCat);
+        const matchDim = (currentDim === 'all') || (itemDim === currentDim);
+
+        // Xóa inline display cũ nếu có
+        item.style.display = '';
+
+        if (isFiltering) {
+            // Khi đang chọn lọc: quét toàn bộ 9 dự án (tự mở cả dự án trong Archives)
+            item.classList.toggle('d-none', !(matchCat && matchDim));
+        } else {
+            // Khi để ALL + ALL: trả về đúng trạng thái đóng/mở của nút Archives
+            item.classList.toggle('d-none', isArchive && !isExpanded);
+        }
+    });
+
+    if (btnViewAll) {
+        btnViewAll.style.display = isFiltering ? 'none' : 'inline-block';
+        btnViewAll.textContent = isExpanded
+            ? `[ − HIDE ARCHIVES (${hiddenArchiveItems.length}) ]`
+            : `[ + VIEW ALL ARCHIVES (${hiddenArchiveItems.length}) ]`;
+    }
+}
+
 catButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         catButtons.forEach(b => b.classList.remove('active'));
-        dimButtons.forEach(b => b.classList.remove('active-all', 'active'));
         btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-        projectItems.forEach(item => {
-            const itemCat = item.getAttribute('data-cat');
-            if (filter === 'all' || itemCat === filter) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
+        currentCat = (btn.getAttribute('data-filter') || 'all').toLowerCase().trim();
+        renderPortfolioGrid();
     });
 });
 
-// Lọc theo chiều không gian (All, 2D, 3D)
 dimButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-        catButtons.forEach(b => b.classList.remove('active'));
         dimButtons.forEach(b => b.classList.remove('active-all', 'active'));
-        
-        const dim = btn.getAttribute('data-dim');
-        if (dim === 'all') {
+        currentDim = (btn.getAttribute('data-dim') || 'all').toLowerCase().trim();
+
+        if (currentDim === 'all') {
             btn.classList.add('active-all');
         } else {
             btn.classList.add('active');
         }
-
-        projectItems.forEach(item => {
-            const itemDim = item.getAttribute('data-dim');
-            if (dim === 'all' || itemDim === dim) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
+        renderPortfolioGrid();
     });
 });
+
+if (btnViewAll && hiddenArchiveItems.length > 0) {
+    btnViewAll.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        renderPortfolioGrid();
+    });
+}
+
+// Khởi tạo hiển thị chuẩn ngay khi mở trang
+renderPortfolioGrid();
 
 // =========================================================
 // 4. ĐIỀU KHIỂN SOUNDBOARD & VIDEO (DỰ ÁN 05 - CARTOON SFX)
@@ -184,9 +212,6 @@ if (btnFullSfx && sfxVideo) {
     });
 }
 
-// =========================================================
-// NẠP SẴN TOÀN BỘ 6 FILE ÂM THANH VÀO BỘ NHỚ ĐỂ BẤM LÀ KÊU NGAY LẬP TỨC (0MS)
-// =========================================================
 const audioCache = {};
 let activeAudio = null;
 
@@ -194,7 +219,7 @@ sfxPads.forEach(pad => {
     const audioSrc = pad.getAttribute('data-audio');
     if (audioSrc) {
         const preloaded = new Audio(audioSrc);
-        preloaded.preload = 'auto'; // Tải sẵn dữ liệu âm thanh ngay khi mở trang
+        preloaded.preload = 'auto';
         preloaded.load();
         audioCache[audioSrc] = preloaded;
     }
@@ -203,7 +228,6 @@ sfxPads.forEach(pad => {
         const name = pad.querySelector('.sfx-name').textContent;
         const sound = audioCache[audioSrc];
 
-        // Dừng tiếng cũ ngay lập tức nếu đang phát
         if (activeAudio) {
             activeAudio.pause();
             activeAudio.currentTime = 0;
@@ -212,7 +236,7 @@ sfxPads.forEach(pad => {
 
         if (sound) {
             activeAudio = sound;
-            activeAudio.currentTime = 0; // Đưa về đúng điểm xuất phát 0.00s
+            activeAudio.currentTime = 0;
             pad.classList.add('playing');
             if (sfxStatus) sfxStatus.textContent = `PLAYING: ${name}`;
 
@@ -256,7 +280,6 @@ const contactForm = document.getElementById('project-contact-form');
 const submitBtn = document.getElementById('btn-submit-brief');
 
 if (contactForm && submitBtn) {
-    // Ghép từng mảnh chữ để trình duyệt không thể tự rút gọn link khi copy-paste
     const web3Endpoint = 'https://' + 'api.' + 'web3forms.com' + '/submit';
     contactForm.setAttribute('action', web3Endpoint);
 
@@ -301,7 +324,7 @@ if (contactForm && submitBtn) {
 }
 
 // =========================================================
-// ÉP NÚT [ ← BACK ] CHẠY 100% TRÊN MESSENGER & ZALO
+// 6. ÉP NÚT [ ← BACK ] CHẠY 100% TRÊN MESSENGER & ZALO
 // =========================================================
 document.addEventListener('click', (e) => {
     const target = e.target.closest('a, button');
@@ -314,23 +337,3 @@ document.addEventListener('click', (e) => {
         window.location.assign('index.html#projects');
     }
 }, true);
-
-// =========================================================
-// MỞ / THU GỌN THẺ DỰ ÁN TRONG [ + VIEW ALL ARCHIVES (1) ]
-// =========================================================
-const btnViewAll = document.getElementById('btn-view-all');
-const hiddenArchiveItems = document.querySelectorAll('.archive-hidden-item');
-
-if (btnViewAll && hiddenArchiveItems.length > 0) {
-    let isExpanded = false;
-    btnViewAll.addEventListener('click', () => {
-        isExpanded = !isExpanded;
-        hiddenArchiveItems.forEach(item => {
-            item.classList.toggle('d-none', !isExpanded);
-        });
-        btnViewAll.textContent = isExpanded
-            ? '[ − HIDE ARCHIVES (1) ]'
-            : '[ + VIEW ALL ARCHIVES (1) ]';
-    });
-}
-

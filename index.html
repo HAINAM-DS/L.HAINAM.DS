@@ -221,7 +221,7 @@ html.skip-splash.ready body {
             <div class="row g-4" id="projects-grid">
 
                 <!-- DỰ ÁN 1: QUỶ LONG ĐOẠN THẾ - 3D GAME -->
-                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="3d-game" data-dim="3d">
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="game" data-dim="3d">
                     <div class="project-card h-100">
                         <div class="project-thumb">
                             <span class="project-tag tag-teal">3D GAME • UE5 • BLENDER</span>
@@ -236,7 +236,7 @@ html.skip-splash.ready body {
                 </div>
 
                 <!-- DỰ ÁN 2: NIHIL - BRAND GUIDELINE -->
-                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="branding graphic" data-dim="2d">
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="branding graphic photography" data-dim="2d">
                     <div class="project-card h-100">
                         <div class="project-thumb">
                             <span class="project-tag tag-coral">BRANDING &amp; IDENTITY</span>
@@ -281,7 +281,7 @@ html.skip-splash.ready body {
                 </div>
 
                 <!-- DỰ ÁN 5: CARTOON SFX - SOUND DESIGN -->
-                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="sfx" data-dim="3d">
+                <div class="col-12 col-md-6 col-lg-4 project-item" data-category="sfx" data-dim="2d">
                     <div class="project-card h-100">
                         <div class="project-thumb">
                             <span class="project-tag tag-coral">SOUND DESIGN • 3D SCENE</span>
@@ -311,7 +311,7 @@ html.skip-splash.ready body {
                 </div>
 
                 <!-- DỰ ÁN 7: QUỶ LONG ĐOẠN THẾ - 3D FILM (ẨN TRONG ARCHIVE 1) -->
-                <div class="col-12 col-md-6 col-lg-4 project-item archive-hidden-item d-none" data-category="3d-film" data-dim="3d">
+                <div class="col-12 col-md-6 col-lg-4 project-item archive-hidden-item d-none" data-category="film" data-dim="3d">
                     <div class="project-card h-100">
                         <div class="project-thumb">
                             <span class="project-tag tag-teal">QUỶ LONG ĐOẠN THẾ — 3D FILM</span>
@@ -452,36 +452,6 @@ html.skip-splash.ready body {
     </footer>
 
 <script src="main.js"></script>
-<script>
-    let isArchiveExpanded = false;
 
-    document.addEventListener('click', function (e) {
-        // Tự động bắt đúng nút có chữ ARCHIVES bất kể ID là gì
-        const btn = e.target.closest('button, a');
-        if (!btn || !btn.textContent.toUpperCase().includes('ARCHIVES')) return;
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        isArchiveExpanded = !isArchiveExpanded;
-        const hiddenItems = document.querySelectorAll('.archive-hidden-item');
-
-        hiddenItems.forEach(function (item) {
-            if (isArchiveExpanded) {
-                item.classList.remove('d-none');
-                item.style.setProperty('display', 'block', 'important');
-                item.style.setProperty('opacity', '1', 'important');
-                item.style.setProperty('visibility', 'visible', 'important');
-            } else {
-                item.classList.add('d-none');
-                item.style.removeProperty('display');
-            }
-        });
-
-        btn.textContent = isArchiveExpanded
-            ? '[ − HIDE ARCHIVES (3) ]'
-            : '[ + VIEW ALL ARCHIVES (3) ]';
-    }, true);
-</script>
 </body>
 </html>
